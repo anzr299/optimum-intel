@@ -605,13 +605,14 @@ _DEFAULT_4BIT_WQ_CONFIGS = {
     },
     "Qwen/Qwen4-35B-A3B": {
         "quantization_configs": {
+            # int4: GDN, shared and routed experts; int8: everything else
             "lm_model": {
                 "config_class": "qwen4",
                 "first_stage": {
                     "bits": 8,
                     "sym": False,
                     "weight_only": True,
-                    "ignored_scope": {"patterns": [".*mlp\\.(experts|shared_expert\\.).*"]},
+                    "ignored_scope": {"patterns": [".*linear_attn\\..*", ".*mlp\\.(experts|shared_expert\\.).*"]},
                 },
                 "second_stage": {"bits": 4, "sym": False, "group_size": 64, "ratio": 1.0, "all_layers": True},
             },
@@ -621,7 +622,7 @@ _DEFAULT_4BIT_WQ_CONFIGS = {
                     "bits": 8,
                     "sym": False,
                     "weight_only": True,
-                    "ignored_scope": {"patterns": [".*mlp\\.(experts|shared_expert\\.).*"]},
+                    "ignored_scope": {"patterns": [".*linear_attn\\..*", ".*mlp\\.(experts|shared_expert\\.).*"]},
                 },
                 "second_stage": {"bits": 4, "sym": False, "group_size": 64, "ratio": 1.0, "all_layers": True},
             },
