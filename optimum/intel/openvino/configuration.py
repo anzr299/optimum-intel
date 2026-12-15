@@ -166,8 +166,18 @@ _DEFAULT_4BIT_WQ_CONFIGS = {
         "sym": False,
         "group_size": 128,
         "ratio": 1.0,
-        "dataset": "textvqa",
+        # data-free AWQ (no dataset) for the int4 layers
         "quant_method": OVQuantizationMethod.AWQ,
+        # decoder layers 10-21 are compressed to int8 entirely (keeps q/k/v and gate/up fusable)
+        "scoped_configs": [
+            {
+                "patterns": [
+                    ".*layers\\.(1[0-9]|2[01])\\..*",
+                ],
+                "bits": 8,
+                "sym": False,
+            }
+        ],
     },
     "Qwen/Qwen3-VL-8B-Instruct": {
         "bits": 4,
